@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaartje 1 💌</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🎨 Thema en Kleuren */
+        :root {
+            --bg-color: #fce4ec;
+            --envelope-color: #fff0f3;
+            --flap-color: #f8e8ee;
+            --letter-color: #ffffff;
+            --text-color: #4a4a4a;
+            --heart-color: #e91e63;
+            --anim-speed: 0.7s;
+            --anim-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* 📱 Basisstijlen (Mobile-First) */
+        body {
+            margin: 0;
+            height: 155vh;
+            /* height: 535vh; */
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, #fff1f2, var(--bg-color));
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 💌 De Hoofdcontainer */
+        .envelope-wrapper {
+            position: relative;
+            width: clamp(280px, 85vw, 380px);
+            aspect-ratio: 3 / 2;
+            cursor: pointer;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* 📝 De Brief */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            /* DE FIX: Perfecte horizontale centrering */
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            /* Startpositie met centrering */
+            width: 90%;
+            height: 200%;
+            background: var(--letter-color);
+            border-radius: 12px;
+            box-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 20px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            opacity: 0;
+            z-index: 2;
+            transition: transform var(--anim-speed) var(--anim-ease-out),
+                opacity 0.5s ease-out,
+                z-index 0s 0.3s;
+        }
+
+        .letter img {
+            max-width: clamp(80px, 25vw, 100px);
+            margin-bottom: 15px;
+        }
+
+        .letter p {
+            color: var(--text-color);
+            font-size: clamp(15px, 4vw, 17px);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ✨ De Envelop */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-color);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--flap-color);
+            border-radius: 12px;
+            clip-path: polygon(0% 100%, 0% 40%, 50% 70%, 100% 40%, 100% 100%);
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: var(--flap-color);
+            transform-origin: top;
+            border-radius: 12px 12px 0 0;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+            transition: transform var(--anim-speed) var(--anim-ease-out);
+            z-index: 4;
+        }
+
+        /* 🌟 Animaties bij het openen */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            opacity: 1;
+            /* DE FIX: Zorg dat de centrering behouden blijft tijdens de animatie */
+            transform: translateX(-50%) translateY(-50%) scale(1.05);
+            z-index: 5;
+        }
+
+        /* 💻 Stijlen voor grotere schermen */
+        @media (min-width: 768px) {
+            .envelope-wrapper {
+                transition: transform 0.3s ease;
+            }
+
+            .envelope-wrapper:hover {
+                animation-play-state: paused;
+                transform: translateY(-8px);
+            }
+        }
+
+        /* 🎈 Animaties */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            top: -10vh;
+            width: 20px;
+            height: 20px;
+            background-color: var(--heart-color);
+            transform: rotate(-45deg);
+            animation: fall 10s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--heart-color);
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+        }
+
+        .heart::after {
+            left: 10px;
+        }
+
+        @keyframes fall {
+            to {
+                top: 110vh;
+                transform: translateX(var(--drift, 0)) rotate(var(--rotation, -45deg));
+            }
+        }
+
+
+        .tap-hint {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--heartColor);
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 600;
+            opacity: 0.9;
+            animation: bounce 2s ease-in-out infinite;
+            white-space: nowrap;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-6px);
+            }
+        }
+
+        .envelope-wrapper.open .tap-hint {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="envelope-wrapper">
+        <div class="letter">
+            <img src="bear.jpg" alt="Beertje">
+            <p>Even een klein berichtje om te zeggen dat ik aan je denk 💖</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A cupiditate reiciendis fuga
+                recusandae,
+                odit possimus suscipit praesentium! Nostrum, consequuntur corrupti, libero esse temporibus
+                quis
+                voluptatibus quibusdam omnis doloremque saepe quaerat.</p>
+
+        </div>
+
+        <div class="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+        </div>
+        <div class="tap-hint">✨ Klik om te openen ✨</div>
+    </div>
+
+    <script>
+        const envelopeWrapper = document.querySelector('.envelope-wrapper');
+        envelopeWrapper.addEventListener('click', () => {
+            envelopeWrapper.classList.toggle('open');
+        });
+
+        function createHearts() {
+            const body = document.body;
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.setProperty('--drift', `${Math.random() * 80 - 40}px`);
+                heart.style.setProperty('--rotation', `${Math.random() * 360}deg`);
+                body.appendChild(heart);
+            }
+        }
+        createHearts();
+    </script>
+
+</body>
+
+</html>
